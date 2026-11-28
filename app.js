@@ -21,31 +21,31 @@ const posts = [
     hashtags: ["#플로럴", "#원피스", "#데일리룩"],
     likedBy: "jangphotogood",
     date: "2027년 6월 20일",
-    photos: [{ bg: "#efe7f2", hidePlaceholder: true }],
+    photos: [{ bg: "#efe7f2", img: "assets/1-1.png", hidePlaceholder: true }],
   },
   {
     hashtags: ["#블랙미니", "#슬립드레스", "#파티룩"],
     likedBy: "jangphotogood",
     date: "2027년 6월 10일",
-    photos: [{ bg: "#b9cbbf", hidePlaceholder: true }],
+    photos: [{ bg: "#b9cbbf", img: "assets/2-1.png", hidePlaceholder: true }],
   },
   {
     hashtags: ["#레더", "#투피스", "#스튜디오"],
     likedBy: "jangphotogood",
     date: "2027년 5월 28일",
-    photos: [{ bg: "#dbdbdb", hidePlaceholder: true }],
+    photos: [{ bg: "#dbdbdb", img: "assets/3-1.png", hidePlaceholder: true }],
   },
   {
     hashtags: ["#시퀸스커트", "#스트릿", "#패션위크"],
     likedBy: "jangphotogood",
     date: "2027년 5월 12일",
-    photos: [{ bg: "#e6d5c3", hidePlaceholder: true }],
+    photos: [{ bg: "#e6d5c3", img: "assets/4-1.png", hidePlaceholder: true }],
   },
   {
     hashtags: ["#블랙드레스", "#미니멀", "#쇼룸"],
     likedBy: "jangphotogood",
     date: "2027년 4월 30일",
-    photos: [{ bg: "#a9b7cc", hidePlaceholder: true }],
+    photos: [{ bg: "#a9b7cc", img: "assets/5-1.png", hidePlaceholder: true }],
   },
 ];
 
