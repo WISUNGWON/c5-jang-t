@@ -15,7 +15,7 @@ const posts = [
     sharesCount: "160",
     likedBy: "kimsol_slamme",
     date: "2027년 1월 2일",
-    photos: [{ bg: "#e8c4b8", hidePlaceholder: true }],
+    photos: [{ bg: "#e8c4b8", img: "assets/sol.png", hidePlaceholder: true }],
   },
   {
     hashtags: ["#플로럴", "#원피스", "#데일리룩"],
@@ -203,7 +203,7 @@ function renderModal() {
     .map(
       (c) => `
       <li class="comment">
-        <div class="avatar avatar--sm" aria-hidden="true"></div>
+        <div class="avatar avatar--sm" aria-hidden="true"><img src="assets/profile-default.png" alt="" class="avatar-photo" /></div>
         <div class="comment-text"><b>${c.user}</b> ${c.text}</div>
       </li>`,
     )
