@@ -1,4 +1,4 @@
-const CACHE = "jangphoto-v2";
+const CACHE = "jangphoto-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -43,19 +43,27 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
+  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+
   event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === "basic") {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(req, copy));
+    (async () => {
+      try {
+        const response = await fetch(req, { cache: "no-cache" });
+        if (response.ok && response.type === "basic") {
+          try {
+            const cache = await caches.open(CACHE);
+            await cache.put(req, response.clone());
+          } catch (error) {
+            console.error("Failed to update the service worker cache.", error);
           }
-          return res;
-        })
-        .catch(() => cached);
-    }),
+        }
+        return response;
+      } catch (error) {
+        const cache = await caches.open(CACHE);
+        const cached = await cache.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+        throw error;
+      }
+    })(),
   );
 });
